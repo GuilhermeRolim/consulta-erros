@@ -1,0 +1,8 @@
+# Troque consulta.seudominio.com.br pelo seu domínio (o DNS precisa apontar para o IP do servidor).
+# O Caddy obtém e renova o certificado HTTPS sozinho.
+consulta.seudominio.com.br {
+    request_body {
+        max_size 400MB
+    }
+    reverse_proxy 127.0.0.1:3000
+}
