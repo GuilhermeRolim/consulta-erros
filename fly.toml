@@ -22,6 +22,5 @@ primary_region = "gru"   # São Paulo
   min_machines_running = 1
 
 [[vm]]
-  memory = "3gb"
-  cpu_kind = "shared"
-  cpus = 1
+  size = "shared-cpu-1x"
+  memory = "1gb"
