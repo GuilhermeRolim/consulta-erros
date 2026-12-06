@@ -63,6 +63,7 @@ app.use((req, res, next) => {
 
 app.get("/", (req, res) => res.sendFile(path.join(PUB, autenticado(req) ? "index.html" : "login.html")));
 app.get("/app.js", (req, res) => res.sendFile(path.join(PUB, "app.js")));
+app.get("/correcao.js", (req, res) => autenticado(req) ? res.sendFile(path.join(PUB, "correcao.js")) : res.status(401).send("Sessão expirada."));
 app.get("/login.js", (req, res) => res.sendFile(path.join(PUB, "login.js")));
 app.get("/vendor/pdf.min.js", (req, res) => res.sendFile(path.join(NM, "pdfjs-dist/build/pdf.min.js")));
 app.get("/vendor/pdf.worker.min.js", (req, res) => res.sendFile(path.join(NM, "pdfjs-dist/build/pdf.worker.min.js")));

@@ -166,6 +166,39 @@ h1::before{content:"[#] ";color:var(--accent);text-shadow:none}
 .big{text-shadow:none}
 pre.code{background:var(--bg)}
 .note::before{color:#4ADE80}
+
+/* abas e gerador de correções */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs button{font:700 .8rem ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;padding:10px 16px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted)}
+.tabs button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent);background:rgba(157,124,244,.1)}
+header{border-bottom:0;padding-bottom:0}
+.sug{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--accent);background:rgba(157,124,244,.09);padding:12px 14px;margin-bottom:12px}
+.sug small{display:block;color:var(--muted)}
+#corr{margin-top:18px}
+#corr .mu{color:var(--muted);font-size:.9rem}
+#corr .card{margin-top:16px}
+#corr input[type=text]{font:1rem ui-monospace,Consolas,monospace;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:2px;max-width:100%}
+#c-q{width:100%;height:58px}
+#corr input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#c-res{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+#c-res button{font:700 .82rem ui-monospace,Consolas,monospace;padding:8px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:2px;cursor:pointer}
+#c-res button:hover{border-color:var(--accent);color:var(--accent)}
+#c-res small{color:var(--muted);margin-left:8px;font-weight:400}
+#c-cnt{font-family:system-ui,sans-serif;font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px}
+#c-clr{float:right;padding:3px 10px}
+#c-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));border-top:1px solid var(--line)}
+#corr .it{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:.9rem}
+#corr .it.x{color:var(--muted);cursor:default}
+#corr .it input{accent-color:var(--accent);margin-top:4px}
+#corr .it div{min-width:0;overflow-wrap:anywhere}
+#corr .it .p{font:.8rem ui-monospace,Consolas,monospace;color:var(--muted)}
+#corr .bd{font-size:.75rem;padding:1px 7px;margin-left:8px;border:1px solid currentColor}
+#corr .bd.i{color:var(--accent)}#corr .bd.er{color:#FF8A8E}
+#corr .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#corr details{margin:14px 0}#corr summary{cursor:pointer;color:var(--accent)}
+#c-pv{background:var(--bg);border:1px solid var(--line);padding:12px;font:.8rem/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+#c-err{color:#FF8A8E;margin:10px 0 0}#c-ok{margin:6px 0 0}
+#c-ft{margin-top:24px}
 </style>
 </head>
 <body>
@@ -177,6 +210,8 @@ pre.code{background:var(--bg)}
     </div>
     <button class="btn" id="bSair" type="button">Sair</button>
   </header>
+  <nav class="tabs" aria-label="Área"><button type="button" id="tCons" aria-pressed="true">Consulta</button><button type="button" id="tCorr" aria-pressed="false">Correções</button></nav>
+  <div id="vCons">
   <p class="note" id="status" aria-live="polite">Conectando…</p>
   <div class="cbar" id="cbar" hidden><span id="cname"></span><button class="btn" id="cdiff" type="button">Comparar com a base padrão</button><button class="btn" id="cforget" type="button">Esquecer</button></div>
 
@@ -199,6 +234,7 @@ pre.code{background:var(--bg)}
   <div class="grid">
     <main>
       <section class="card" id="diff" hidden><div class="dh"><div><h2 id="diffT"></h2><p id="diffS"></p></div><button class="btn" id="diffX" type="button">Fechar comparação</button></div><div id="diffL"></div></section>
+      <div class="sug" id="sug" hidden><div><b id="sugT"></b><small id="sugS"></small></div><button class="btn primary" type="button" id="sugB">Gerar correção →</button></div>
       <p id="count" aria-live="polite"></p>
       <div class="list" id="list"></div>
     </main>
@@ -213,6 +249,25 @@ pre.code{background:var(--bg)}
       <section class="card"><h2>Backup</h2><p id="bkInfo">Carregando…</p><div class="act"><button class="btn" id="bkGerar" type="button">Gerar agora</button><a class="btn" id="bkBaixar" href="/api/backup/baixar" hidden>Baixar</a></div></section>
     </aside>
   </div>
+  </div>
+
+  <section id="corr" hidden>
+    <input id="c-q" type="text" placeholder="Índice do erro (iRol) ou tabela (Notas)" autocomplete="off" aria-label="Índice do erro ou tabela">
+    <div id="c-res"></div>
+    <div class="card">
+      <h2>Tabelas da correção <span id="c-cnt" class="mu"></span><button class="btn" type="button" id="c-clr" hidden>Limpar</button></h2>
+      <div id="c-list"></div>
+    </div>
+    <div class="card">
+      <h2>Arquivos</h2>
+      <div class="row"><label for="c-base">Nome base</label><input id="c-base" type="text" autocomplete="off"><span class="mu">nome do pacote (.zip) e rótulo do lote</span></div>
+      <details><summary>Ver a lista que entra no Reparo.ps1</summary><pre id="c-pv"></pre></details>
+      <div class="act"><button class="btn primary" type="button" id="c-b2">Baixar pacote (.zip)</button><button class="btn" type="button" id="c-b3">Só o Reparo.ps1</button></div>
+      <p id="c-err" role="alert"></p>
+      <p id="c-ok" role="status" class="mu"></p>
+    </div>
+    <footer id="c-ft" class="mu"></footer>
+  </section>
 </div>
 <dialog id="dzip"><h2>Que base é este zip?</h2><p><b id="zname"></b></p><p>A base padrão fica guardada no servidor, para toda a equipe. A base de um cliente fica só na memória e some ao esquecer ou ao fechar a página.</p><div class="act"><button class="btn primary" id="zpad" type="button">Base padrão</button><button class="btn" id="zyes" type="button">Base de um cliente</button><button class="btn" id="zno" type="button">Cancelar</button></div></dialog>
 <dialog id="dask"><h2>Base de cliente ativa</h2><p>A base <b id="aname"></b> ainda está em uso. Para esta nova pesquisa, você prefere:</p><div class="act"><button class="btn primary" id="akeep" type="button">Continuar usando</button><button class="btn" id="aforget" type="button">Esquecer o zip</button></div></dialog>
@@ -223,5 +278,6 @@ pre.code{background:var(--bg)}
 <script src="/vendor/jszip.min.js"></script>
 <script src="/vendor/pdf.min.js"></script>
 <script src="/app.js"></script>
+<script src="/correcao.js"></script>
 </body>
 </html>
