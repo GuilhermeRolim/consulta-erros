@@ -57,7 +57,7 @@ app.use((req, res, next) => {
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'");
+    "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'");
   next();
 });
 
@@ -65,6 +65,7 @@ app.get("/", (req, res) => res.sendFile(path.join(PUB, autenticado(req) ? "index
 app.get("/app.js", (req, res) => res.sendFile(path.join(PUB, "app.js")));
 app.get("/correcao.js", (req, res) => autenticado(req) ? res.sendFile(path.join(PUB, "correcao.js")) : res.status(401).send("Sessão expirada."));
 app.get("/login.js", (req, res) => res.sendFile(path.join(PUB, "login.js")));
+app.use("/ocr", (req, res, next) => autenticado(req) ? next() : res.status(401).send("Sessão expirada."), express.static(path.join(PUB, "ocr"), { index: false, setHeaders: r => r.setHeader("Cache-Control", "private, max-age=86400") }));
 app.get("/vendor/pdf.min.js", (req, res) => res.sendFile(path.join(NM, "pdfjs-dist/build/pdf.min.js")));
 app.get("/vendor/pdf.worker.min.js", (req, res) => res.sendFile(path.join(NM, "pdfjs-dist/build/pdf.worker.min.js")));
 app.get("/vendor/jszip.min.js", (req, res) => res.sendFile(path.join(NM, "jszip/dist/jszip.min.js")));
