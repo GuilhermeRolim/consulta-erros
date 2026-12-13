@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar | Consulta do sistema</title>
+<style>
+:root{color-scheme:dark;--bg:#0F1E26;--surface:#162A34;--ink:#E6F0F4;--muted:#94AEBA;--line:#2A4552;--accent:#6EA2FF;--accent-ink:#0B1B2A;--err:#FF9B94}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{width:min(100%,380px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+h1{margin:0;font-size:1.6rem;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+p{margin:6px 0 20px;color:var(--muted)}
+label{display:block;font-weight:600;margin-bottom:14px}
+input{width:100%;height:48px;margin-top:6px;padding:0 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+button{width:100%;height:48px;font:inherit;font-weight:700;color:var(--accent-ink);background:var(--accent);border:0;border-radius:12px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#erro{min-height:1.5em;margin:12px 0 0;color:var(--err);font-weight:600}
+
+/* tema tecnológico */
+:root{--bg:#05090F;--surface:#0B121C;--ink:#DCEBF5;--muted:#7F98AD;--line:#1B2C3F;--accent:#22D3EE;--accent-ink:#02141A;--mark:#164E63;--mark-ink:#A5F3FC;--boletim:#22D3EE;--txt:#A78BFA;--config:#34D399;--err:#FB7185}
+body{background:linear-gradient(rgba(34,211,238,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(34,211,238,.045) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(900px 420px at 50% -80px,rgba(34,211,238,.16),transparent 70%),var(--bg);background-attachment:fixed}
+main{position:relative;border-radius:6px;box-shadow:0 0 50px rgba(34,211,238,.12)}
+main::before{content:"";position:absolute;top:-1px;left:-1px;width:56px;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h1{font-family:ui-monospace,"JetBrains Mono","Cascadia Code",SFMono-Regular,Consolas,Menlo,monospace;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 0 18px rgba(34,211,238,.45)}
+h1::before{content:">_ ";color:var(--accent)}
+label,button,input{font-family:ui-monospace,"JetBrains Mono","Cascadia Code",SFMono-Regular,Consolas,Menlo,monospace;font-size:.9rem}
+input,button{border-radius:4px}input{border-width:1px}
+button{text-transform:uppercase;letter-spacing:.1em;box-shadow:0 0 18px rgba(34,211,238,.35)}
+
+/* tema stealth */
+:root{--bg:#0A0A0B;--surface:#121214;--ink:#E4E4E7;--muted:#92929B;--line:#27272B;--accent:#9D7CF4;--accent-ink:#0E0820;--mark:#33265C;--mark-ink:#DDD0FF;--boletim:#9D7CF4;--txt:#C9A66B;--config:#9BA3AF;--err:#FF8A8E}
+
+body{background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+h1{text-shadow:none;letter-spacing:.12em}
+h1::before{content:"[#] ";color:var(--accent);text-shadow:none}
+
+main{border-radius:2px;border-color:var(--line);box-shadow:none;background:linear-gradient(var(--accent),var(--accent)) 0 0/12px 1px,linear-gradient(var(--accent),var(--accent)) 0 0/1px 12px,linear-gradient(var(--accent),var(--accent)) 100% 100%/12px 1px,linear-gradient(var(--accent),var(--accent)) 100% 100%/1px 12px,var(--surface);background-repeat:no-repeat}
+main::before{display:none}
+h1{font-size:1.1rem;letter-spacing:.06em}
+input,button{border-radius:2px}input:focus{box-shadow:0 0 0 1px var(--accent)}
+button{box-shadow:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Consulta do sistema</h1>
+  <p>Entre para consultar os boletins e as bases.</p>
+  <form id="f">
+    <label>Usuário<input id="u" name="usuario" autocomplete="username" autocapitalize="none" required autofocus></label>
+    <label>Senha<input id="s" name="senha" type="password" autocomplete="current-password" required></label>
+    <button id="b" type="submit">Entrar</button>
+    <p id="erro" role="alert"></p>
+  </form>
+</main>
+<script src="/login.js"></script>
+</body>
+</html>

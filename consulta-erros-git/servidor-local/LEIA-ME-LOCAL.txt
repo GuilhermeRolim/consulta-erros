@@ -1,0 +1,54 @@
+CONSULTA NO SEU PC, COM ENDERECO HTTPS GRATUITO (Tailscale Funnel)
+
+O que e: o site roda neste computador e a internet chega nele por um tunel gratuito do Tailscale, com endereco fixo
+do tipo https://NOME-DO-PC.NOME-DA-REDE.ts.net . Nao precisa de dominio nem de cartao.
+Limites: o site so fica no ar com o computador ligado, com internet e sem suspender. Se o PC desligar, o site sai do ar.
+
+ANTES DE TUDO: guarde uma copia da base atual
+- Se o site do Fly ainda abrir: entre, va em Backup, clique em Gerar agora e depois em Baixar. Guarde o backup.zip.
+- Se nao abrir mais, avise antes de continuar.
+
+PASSO 1 - Instalar (uma vez)
+1. Extraia esta pasta do projeto num local fixo, por exemplo C:\consulta-erros (sem acentos no caminho).
+2. Execute servidor-local\01-INSTALAR.bat. Ele precisa do Node.js 22 LTS (winget install OpenJS.NodeJS.LTS).
+3. Abra servidor-local\config.env no Bloco de Notas e troque SENHA_EQUIPE por uma senha forte.
+   Evite espacos e aspas na senha.
+
+PASSO 2 - Restaurar a base do Fly (se tiver o backup.zip)
+1. Execute servidor-local\04-RESTAURAR-BACKUP.bat e arraste o backup.zip para a janela.
+2. Se nao tiver backup, pule: o site comeca vazio e voce reenvia os boletins pela propria pagina.
+
+PASSO 3 - Ligar o servidor com o Windows
+1. Botao direito em servidor-local\02-INICIAR-COM-O-WINDOWS.bat, Executar como administrador.
+2. Abra http://localhost:3000 neste computador e entre com o usuario e a senha do config.env.
+   Para parar: PARAR.bat. Para ligar: INICIAR-SERVIDOR.bat (ambos como administrador). O registro fica em servidor-local\servidor.log.
+
+PASSO 4 - Endereco HTTPS na internet (Tailscale Funnel)
+1. Crie uma conta gratuita e instale o Tailscale em https://tailscale.com/download . Entre com a conta.
+2. No icone do Tailscale (perto do relogio), marque "Run unattended" (rodar sem alguem logado), para o tunel
+   continuar apos reiniciar o PC.
+3. No painel https://login.tailscale.com/admin/acls abra a secao Funnel e clique em "Add Funnel to policy".
+   Em https://login.tailscale.com/admin/dns confirme que MagicDNS e os certificados HTTPS estao ligados.
+4. Execute servidor-local\03-LIGAR-INTERNET.bat. Ele mostra o endereco https://...ts.net do site. Esse endereco e fixo.
+   Se pedir aprovacao no navegador na primeira vez, aprove.
+5. Abra o endereco de outro aparelho (celular fora do Wi-Fi) para confirmar.
+
+PC SEMPRE LIGADO
+- Painel de Controle > Opcoes de Energia: suspender = Nunca (na tomada).
+- Windows Update pode reiniciar o PC: o servidor volta sozinho (tarefa ConsultaErros).
+
+BACKUP
+- O sistema gera um backup todo dia as 03:00 em dados\backup\backup.zip (no mesmo PC).
+- Copie para outro disco ou pendrive com: servidor-local\COPIA-DO-BACKUP.bat D:\copias
+  (pode agendar no Agendador de Tarefas). O formato da data no nome depende do Windows em portugues do Brasil.
+
+SEGURANCA
+- O servidor escuta so neste computador (HOST=127.0.0.1); a internet entra apenas pelo tunel.
+- O acesso exige usuario e senha. Use senha forte e nao reutilize outra.
+- Nao e um servidor profissional: mantenha o Windows atualizado.
+
+NAO TESTADO
+- Estes scripts nao foram executados num Windows real; foram revisados por leitura. Teste cada passo e, se algo falhar,
+  envie a mensagem que aparecer.
+- Nao confirmei que o endereco do Funnel envia o IP do visitante ao servidor. Se nao enviar, o bloqueio de senha errada
+  vale para todos ao mesmo tempo (5 erros bloqueiam 15 min). E apenas um incomodo, nao uma falha de seguranca.
